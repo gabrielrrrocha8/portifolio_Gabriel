@@ -12,8 +12,14 @@ import Card from './components/Card/Card.jsx'
 import Badge from './components/Badge/Badge.jsx'
 import CardProjeto from './components/CardProjeto/CardProjeto.jsx'
 import Icone from './components/Icone/Icone.jsx'
+import {useEffect} from 'react'
 
 function App() {
+  useEffect(()=>{
+    document.title = `${perfil.nome} - Portfolio`
+  },[])
+
+
   return (
     <>
       <Header usuario={perfil.usuario} />

@@ -9,12 +9,10 @@ function ListaProjetos({ projetos }) {
   const [tecnologia, setTecnologia] = useState('Todas')
   const [busca, setBusca] = useState('')
 
+
   const filtrados = projetos.filter((projeto) => {
-    const passaNoFiltro =
-      tecnologia === 'Todas' || projeto.tecnologias.includes(tecnologia)
-    const passaNaBusca = projeto.titulo
-      .toLowerCase()
-      .includes(busca.toLowerCase())
+    const passaNoFiltro = tecnologia === 'Todas' || projeto.tecnologias.includes(tecnologia)
+    const passaNaBusca = projeto.titulo.toLowerCase().includes(busca.toLowerCase())
     return passaNoFiltro && passaNaBusca
   })
 
@@ -33,7 +31,7 @@ function ListaProjetos({ projetos }) {
             <input
               id="busca"
               type="search"
-              placeholder="ex.: lista"
+              placeholder="Ex.: lista"
               value={busca}
               onChange={(evento) => setBusca(evento.target.value)}
             />
@@ -68,6 +66,7 @@ function ListaProjetos({ projetos }) {
               titulo={projeto.titulo}
               descricao={projeto.descricao}
               tecnologias={projeto.tecnologias}
+              repositorio={projeto.repositorio}
             />
           ))}
         </div>

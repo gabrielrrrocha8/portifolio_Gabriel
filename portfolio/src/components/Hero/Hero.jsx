@@ -1,5 +1,5 @@
 import Icone from '../Icone/Icone'
-function Hero({nome, cargo, resumo, cidade}){
+function Hero({nome, cargo, hero, cidade}){
     return(
         <section className="hero" id="topo">
             <div className="container hero__linha">
@@ -10,7 +10,7 @@ function Hero({nome, cargo, resumo, cidade}){
                         <span>.</span>
                     </h1>
                     <p className="hero__cargo">{cargo}</p>
-                    <p className="hero__resumo">{resumo}</p>
+                    <p className="hero__resumo">{hero}</p>
                     <div className="hero_acoes">
                         <a className="botao botao--primario" href="#projetos">
                             Ver projetos <Icone nome="seta" tamanho={18}/>

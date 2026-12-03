@@ -12,22 +12,69 @@ import Card from './components/Card/Card.jsx'
 import Badge from './components/Badge/Badge.jsx'
 import CardProjeto from './components/CardProjeto/CardProjeto.jsx'
 import Icone from './components/Icone/Icone.jsx'
-import {useEffect} from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import {
+  siCss,
+  siGit,
+  siHtml5,
+  siJavascript,
+  siPython,
+  siReact,
+} from 'simple-icons'
+
+const iconesDasTecnologias = {
+  HTML: siHtml5,
+  CSS: siCss,
+  JavaScript: siJavascript,
+  Python: siPython,
+  Git: siGit,
+  React: siReact,
+}
+
+function carregarTema() {
+  try {
+    return window.localStorage.getItem('portfolio-tema') === 'light'
+      ? 'light'
+      : 'dark'
+  } catch (erro) {
+    console.warn('Não foi possível carregar a preferência de tema.', erro)
+    return 'dark'
+  }
+}
 
 function App() {
+  const [tema, setTema] = useState(carregarTema)
+
   useEffect(()=>{
     document.title = `${perfil.nome} - Portfolio`
   },[])
 
+  useLayoutEffect(() => {
+    document.documentElement.dataset.tema = tema
+
+    try {
+      window.localStorage.setItem('portfolio-tema', tema)
+    } catch (erro) {
+      console.warn('Não foi possível salvar a preferência de tema.', erro)
+    }
+  }, [tema])
+
+  function alternarTema() {
+    setTema((temaAtual) => temaAtual === 'dark' ? 'light' : 'dark')
+  }
 
   return (
     <>
-      <Header usuario={perfil.usuario} />
+      <Header
+        usuario={perfil.usuario}
+        tema={tema}
+        onAlternarTema={alternarTema}
+      />
       <main>
         <Hero
           nome={perfil.nome}
           cargo={perfil.cargo}
-          resumo={perfil.resumo}
+          hero={perfil.hero}
           cidade={perfil.cidade} />
 
         <Secao id="sobre">
@@ -48,6 +95,7 @@ function App() {
                     key={habilidade}
                     texto={habilidade}
                     cor={coresDasTecnologias[habilidade]}
+                    icone={iconesDasTecnologias[habilidade]}
                   />
                 ))}
               </div>

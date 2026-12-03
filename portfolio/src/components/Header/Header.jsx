@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Icone from '../Icone/Icone.jsx'
 
-function Header({usuario}){
+function Header({ usuario, tema, onAlternarTema }) {
     const [menuAberto, setMenuAberto] = useState(false)
 
   function fecharMenu() {
@@ -9,7 +9,7 @@ function Header({usuario}){
   }
     return(
         <header className="cabecalho">
-            <div className="container cabecalho_linha">
+            <div className="container cabecalho__linha">
                 <a className="logo" href="#topo">
                     -/{usuario}
                     <span>-</span>
@@ -35,6 +35,18 @@ function Header({usuario}){
                   contato
                   </a>
               </nav>
+              <button
+                type="button"
+                className="botao-tema"
+                onClick={onAlternarTema}
+                aria-label={tema === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
+                aria-pressed={tema === 'light'}
+              >
+                <Icone nome={tema === 'dark' ? 'sol' : 'lua'} />
+                <span className="botao-tema__rotulo">
+                  {tema === 'dark' ? 'Modo claro' : 'Modo escuro'}
+                </span>
+              </button>
             </div>    
         </header>
     )
